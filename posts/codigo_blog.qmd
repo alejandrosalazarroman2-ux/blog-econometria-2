@@ -1,12 +1,13 @@
 ---
 title: "Código Completo"
-date: 2025-10-19
+author: Juan Francisco Correa y Alejandro Enrique Salazar
+date: 2025-10-23
 format: html
 page-layout: full
 ---
 
 ```{r}
-library(urca); library(tidyverse); library(forecast); library(stats); library(lmtest); library(gujarati); library(zoo); library(tseries); library(readxl); library(dynlm); library(dLagM); library(AER); library(xts); library(ecm); library(openxlsx); library(here); library(janitor); library(tidyr); library(dplyr); library(grid); library(ggplot2)
+library(urca); library(tidyverse); library(forecast); library(stats); library(lmtest); library(gujarati); library(zoo); library(tseries); library(readxl); library(dynlm); library(dLagM); library(AER); library(xts); library(ecm); library(openxlsx); library(here); library(janitor); library(tidyr); library(dplyr); library(grid); library(ggplot2) 
 ```
 
 ## Base de Datos
@@ -41,6 +42,7 @@ tab1 <- table(factor(data$situacion_economica,
                     labels = c("No Sabe", "Mucho Mejor", "Mejor", "Igual", "Peor")))
 bp1 <- barplot(tab1,
               ylab = "Frecuencia",
+              xlab = "Percepción de la situación económica",
               col = "aquamarine",
               ylim = c(0, max(tab1) * 1.15))
 text(x = bp1, y = tab1, labels = tab1, pos = 3)
@@ -66,6 +68,10 @@ text(x = bp2, y = tab2, labels = tab2, pos = 3)
 #### Controles
 
 ```{r}
+encuesta <- encuesta %>%
+  filter(edad>=19 & edad<=60) %>%
+  mutate(edad2 = edad*edad)
+
 vars <- c("edad", "sexo","educacion","situacion_laboral","estrato","personas_hogar")  
 
 summary(encuesta[ , vars])

@@ -6,7 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2025-10-19">
+<meta name="author" content="Juan Francisco Correa y Alejandro Enrique Salazar">
+<meta name="dcterms.date" content="2025-10-23">
 
 <title>Código Completo – Blog Reto 2</title>
 <style>
@@ -157,11 +158,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
   <div class="quarto-title-meta column-page">
 
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Juan Francisco Correa y Alejandro Enrique Salazar </p>
+            </div>
+    </div>
       
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">October 19, 2025</p>
+        <p class="date">October 23, 2025</p>
       </div>
     </div>
     
@@ -357,26 +364,30 @@ The following objects are masked from 'package:stats':
 <section id="controles" class="level4">
 <h4 class="anchored" data-anchor-id="controles">Controles</h4>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>vars <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"edad"</span>, <span class="st">"sexo"</span>,<span class="st">"educacion"</span>,<span class="st">"situacion_laboral"</span>,<span class="st">"estrato"</span>,<span class="st">"personas_hogar"</span>)  </span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(encuesta[ , vars])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>encuesta <span class="ot">&lt;-</span> encuesta <span class="sc">%&gt;%</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(edad<span class="sc">&gt;=</span><span class="dv">19</span> <span class="sc">&amp;</span> edad<span class="sc">&lt;=</span><span class="dv">60</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">edad2 =</span> edad<span class="sc">*</span>edad)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>vars <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"edad"</span>, <span class="st">"sexo"</span>,<span class="st">"educacion"</span>,<span class="st">"situacion_laboral"</span>,<span class="st">"estrato"</span>,<span class="st">"personas_hogar"</span>)  </span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(encuesta[ , vars])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>      edad             sexo         educacion      situacion_laboral
- Min.   :  0.00   Min.   :1.000   Min.   : 0.000   Min.   :1.000    
- 1st Qu.: 20.00   1st Qu.:1.000   1st Qu.: 2.000   1st Qu.:1.000    
- Median : 34.00   Median :2.000   Median : 4.000   Median :4.000    
- Mean   : 37.32   Mean   :1.531   Mean   : 3.302   Mean   :4.499    
- 3rd Qu.: 55.00   3rd Qu.:2.000   3rd Qu.: 4.000   3rd Qu.:7.000    
- Max.   :101.00   Max.   :2.000   Max.   :10.000   Max.   :9.000    
-                                  NA's   :11       NA's   :230      
-    estrato     personas_hogar  
- Min.   :1.00   Min.   : 1.000  
- 1st Qu.:1.00   1st Qu.: 3.000  
- Median :2.00   Median : 4.000  
- Mean   :1.94   Mean   : 3.785  
- 3rd Qu.:3.00   3rd Qu.: 5.000  
- Max.   :4.00   Max.   :10.000  
-                                </code></pre>
+<pre><code>      edad            sexo         educacion      situacion_laboral
+ Min.   :19.00   Min.   :1.000   Min.   : 0.000   Min.   :1.000    
+ 1st Qu.:26.00   1st Qu.:1.000   1st Qu.: 3.000   1st Qu.:1.000    
+ Median :35.00   Median :2.000   Median : 4.000   Median :3.000    
+ Mean   :36.82   Mean   :1.525   Mean   : 4.043   Mean   :3.724    
+ 3rd Qu.:47.00   3rd Qu.:2.000   3rd Qu.: 5.000   3rd Qu.:5.000    
+ Max.   :60.00   Max.   :2.000   Max.   :10.000   Max.   :9.000    
+                                 NA's   :6        NA's   :4        
+    estrato     personas_hogar 
+ Min.   :1.00   Min.   : 1.00  
+ 1st Qu.:1.00   1st Qu.: 3.00  
+ Median :2.00   Median : 4.00  
+ Mean   :1.97   Mean   : 3.76  
+ 3rd Qu.:3.00   3rd Qu.: 5.00  
+ Max.   :4.00   Max.   :10.00  
+                               </code></pre>
 </div>
 </div>
 <div class="cell">
